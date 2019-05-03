@@ -16,6 +16,35 @@ However, some keywords are unique to **Lang**, from the global scope one can dec
 ```lisp
 (defun isFalse (a) (not a))
 ```
+### Conditionals
+The mapping between **Script** and **Lang** in terms of conditionals is pretty trivial. In Script we might see something like the following:
+```
+OP_6 OP_ADD OP_NUMEQUAL OP_IF OP_3 OP_ELSE OP_5 OP_ENDIF
+```
+All that does is return 3 if the number on the stack is 3, otherwise 5. In **Lang** we can express this as:
+```lisp
+(defun foo (bar) 
+    (if (= bar 6) 3 5))
+```
+
+
+### Function design
+Functions in **Lang** are compiled into Script byte code individually, they are essentially a machine that use the top 
+n items on the stack as the 
+
+**TODO: Finish this**
+
+
+#### Return keyword
+Unlike normal programming languages the return keyword does not return a value, rather it marks the entire transaction as invalid, it's a direct map to an OP_RETURN. It helps when one needs to exit out of a complex series of steps:
+
+```lisp
+(defun isBig (a)
+    (if (> a 10000)
+       true
+       return)
+```
+Any transaction that uses this actual function will only be redeemable if the provided value is greater than 10000. Otherwise, the entire transaction will be marked invalid. Be very careful when using return. 
 
 ### Recursion
 Though functional composition is allowed recursion is allowed if it completes in a limited amount of time. For example, the following is considered a valid recursive call.
