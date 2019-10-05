@@ -1,6 +1,25 @@
 This is the Wiki for **Lang**, a language built for creating smart transaction outputs in Bitcoin. Though this can be used on any flavour of Bitcoin, Lang is best used on Bitcoin SV.
 
+
+### Introduction
+
+There are two main features of Bitcoin [transactions](https://en.bitcoin.it/wiki/Transaction) that are of main interest to developers: Input Scripts and Output Scripts.
+
+These two parts of any Bitcoin transaction can be abstracted as a function predicate `f(x)` and its variables `x` for outputs and inputs respectively. These predicates can be extremely complex resulting from composition of many smaller functions together. We'd like to harness this complexity and make it easy for developers to take advantage of this, which is why we created Lang.
+
 ### Language design
+* Getting Started
+  * Primitives
+    * Numbers
+    * Data
+  * Creating Outputs
+  * Creating Functions
+* Compiling
+* Using the Transaction Creator
+* Under the hood
+  * Creating raw Script functions
+
+
 
 Like most Lisp like languages **Lang** also consists of S-expresssions:
 
